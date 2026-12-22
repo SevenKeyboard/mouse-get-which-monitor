@@ -1,6 +1,6 @@
 # MouseGetWhichMonitor
 
-C# port, version **1.0.1**, namespace `SevenKeyboard`, targeting `net10.0-windows`.
+Finds the monitor containing the mouse cursor or a given point. Version **1.0.1**, namespace `SevenKeyboard`, targeting `net10.0-windows`.
 
 ```csharp
 using SevenKeyboard;
@@ -19,12 +19,11 @@ coordinates are compared directly, without integer truncation.
 Containment is `left <= x < right` and `top <= y < bottom`, using monitor bounds
 rather than work areas. Overlaps use snapshot enumeration order. Each lookup
 uses the shared `MonitorExGetUtils.GetInfoList()` snapshot without forcing a
-refresh. The port does not change the caller's DPI context or use
+refresh. It does not change the caller's DPI context or use
 `MonitorFromPoint`. Coordinates must use the snapshot's coordinate space.
 
 There is no application UI dependency. The external monitor manager maintains
 its own hidden message window and cache. No mouse input or settings are changed.
-Version 1.0.1 is preserved: nullable typed inputs retain the source contract.
 
 ## Dependencies
 
@@ -39,5 +38,4 @@ needed, `DisplayMonitorInfoManagerProjectPath`.
 
 See [build and test instructions](tests/README.md).
 
-Source: `mouseGetWhichMonitor.ahk` on the original AHK1.1 branch.
 Author: SevenKeyboard Ltd. (2025). License: The Unlicense; see `LICENSE`.
